@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -18,6 +19,8 @@ public class Player : MonoBehaviour
 
     public int extraJumpsValue = 1;
     private int extraJumps;
+
+    public Image healthImage;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -52,7 +55,7 @@ public class Player : MonoBehaviour
         }
         SetAnimation(moveInput);
 
-        
+        healthImage.fillAmount = health / 100f;
     }
 
     private void FixedUpdate()
