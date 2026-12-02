@@ -18,10 +18,13 @@ public class Player : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
 
+    private AudioSource audioSource;
+
     public int extraJumpsValue = 1;
     private int extraJumps;
-
     public Image healthImage;
+    public AudioClip jumpClip;
+    public AudioClip hurtClip;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,6 +32,7 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         extraJumps = extraJumpsValue;
         spriteRenderer = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -47,11 +51,13 @@ public class Player : MonoBehaviour
             if (isGrounded)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                PlaySFX(jumpClip);
             }
             else if (extraJumps > 0)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 extraJumps--;
+                PlaySFX(jumpClip);
             }
         }
         SetAnimation(moveInput);
@@ -81,7 +87,7 @@ public class Player : MonoBehaviour
         {
             if (rb.linearVelocityY > 0)
             {
-                animator.Play("PlayerJump");
+                animator.Play("PlayerJump");           
             }
             else
             {
@@ -94,6 +100,7 @@ public class Player : MonoBehaviour
         if(collision.gameObject.tag == "Damage")
         {
             health -= 25;
+            PlaySFX(hurtClip);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             StartCoroutine(BlinkRed()); //Can momentarily stop a system
 
@@ -113,5 +120,12 @@ public class Player : MonoBehaviour
     private void Die()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+    public void PlaySFX(AudioClip audioClip, float volume = 1f) //public om het 1 keer te gebruiken
+    {
+        audioSource.clip = audioClip;
+        audioSource.volume = volume;
+        audioSource.Play();
     }
 }
