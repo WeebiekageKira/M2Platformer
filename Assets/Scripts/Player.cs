@@ -68,7 +68,7 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer); //wat doet dit?
-    }
+    } //positie, radius waaromheen die moet checken, checken welke layer
 
     private void SetAnimation(float moveInput)
     {
@@ -110,10 +110,10 @@ public class Player : MonoBehaviour
             }
         }
     }
-    private IEnumerator BlinkRed()
+    private IEnumerator BlinkRed() //INTERFACE SOORT VAN CONTRACT WAAR IETS AAN MOET VOLDOEN
     {
         spriteRenderer.color = Color.red;
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.1f); 
         spriteRenderer.color = Color.white;
     }
 
