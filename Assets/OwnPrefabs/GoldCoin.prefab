@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
   coinSFX: {fileID: 8300000, guid: af2435b78ba5d44beab25e91ad49efb7, type: 3}
+  coinsToGive: 3
 --- !u!61 &5699551621348956738
 BoxCollider2D:
   m_ObjectHideFlags: 0
