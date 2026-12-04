@@ -8,7 +8,8 @@ public class Player : MonoBehaviour
     public int coins;
     public int health = 100;
     public float moveSpeed = 10f;
-    public float jumpForce = 10f;
+    public float jumpForce = 7.5f;
+    public float jumpContinuesForce = 0.5f;
     public Transform groundCheck;
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
@@ -81,6 +82,11 @@ public class Player : MonoBehaviour
                 PlaySFX(jumpClip);
                 jumpBufferCounter = 0f;
             }
+        }
+
+        if (Input.GetKey(KeyCode.Space) && rb.linearVelocityY > 0) //adds higher jump
+        {
+            rb.AddForceY(jumpContinuesForce);
         }
         SetAnimation(moveInput);
 

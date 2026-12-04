@@ -4197,7 +4197,8 @@ MonoBehaviour:
   coins: 0
   health: 100
   moveSpeed: 5
-  jumpForce: 10
+  jumpForce: 7.5
+  jumpContinuesForce: 0.5
   groundCheck: {fileID: 1648916481}
   groundCheckRadius: 0.2
   groundLayer:
@@ -4207,6 +4208,7 @@ MonoBehaviour:
   healthImage: {fileID: 1975504681}
   jumpClip: {fileID: 8300000, guid: 3907b9a66967648e0bd353f41fa2b1e5, type: 3}
   hurtClip: {fileID: 8300000, guid: 3dc7d265f9c42437492a59228fc7b6d7, type: 3}
+  jumpBufferTime: 0.15
   coyoteTime: 0.2
 --- !u!95 &2000144310
 Animator:
