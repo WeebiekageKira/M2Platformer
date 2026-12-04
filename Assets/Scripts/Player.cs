@@ -91,6 +91,15 @@ public class Player : MonoBehaviour
         SetAnimation(moveInput);
 
         healthImage.fillAmount = health / 100f;
+
+        if (rb.linearVelocityY < 0) //adds gravity based on apex of jump
+        {
+            rb.gravityScale = 2;
+        }
+        else
+        {
+            rb.gravityScale = 1;
+        }
     }
 
     private void FixedUpdate()
