@@ -41,6 +41,10 @@ public class Player : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
         healthImage = GameObject.FindWithTag("Health").GetComponent<Image>(); 
+        if (CheckPoint.savedPosition != Vector2.zero)
+        {
+            transform.position = CheckPoint.savedPosition;
+        }
     }
 
     // Update is called once per frame
