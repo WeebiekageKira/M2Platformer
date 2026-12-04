@@ -109,6 +109,11 @@ public class Player : MonoBehaviour
                 Die();
             }
         }
+        if (collision.gameObject.tag == "BouncePad")
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 2);
+        }
+
     }
     private IEnumerator BlinkRed() //INTERFACE SOORT VAN CONTRACT WAAR IETS AAN MOET VOLDOEN
     {
