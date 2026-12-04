@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 5964890}
   - component: {fileID: 5964889}
   - component: {fileID: 5964888}
+  - component: {fileID: 5964891}
   m_Layer: 5
   m_Name: Level3Button
   m_TagString: Untagged
@@ -252,6 +253,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5964886}
   m_CullTransparentMesh: 1
+--- !u!114 &5964891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5964886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4715ed6cab730ec4b8bedfdd9d593f67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelButton
+  level: 3
 --- !u!1 &503947336
 GameObject:
   m_ObjectHideFlags: 0
@@ -926,6 +940,7 @@ GameObject:
   - component: {fileID: 815127336}
   - component: {fileID: 815127335}
   - component: {fileID: 815127334}
+  - component: {fileID: 815127337}
   m_Layer: 5
   m_Name: Level2Button
   m_TagString: Untagged
@@ -1047,6 +1062,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 815127332}
   m_CullTransparentMesh: 1
+--- !u!114 &815127337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815127332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4715ed6cab730ec4b8bedfdd9d593f67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelButton
+  level: 2
 --- !u!1 &894831619
 GameObject:
   m_ObjectHideFlags: 0

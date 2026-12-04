@@ -114,6 +114,7 @@ public class Player : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 2);
         }
 
+
     }
     private IEnumerator BlinkRed() //INTERFACE SOORT VAN CONTRACT WAAR IETS AAN MOET VOLDOEN
     {
@@ -132,5 +133,14 @@ public class Player : MonoBehaviour
         audioSource.clip = audioClip;
         audioSource.volume = volume;
         audioSource.Play();
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.tag == "PirateToken")
+        {
+            extraJumps = 2;
+            Destroy(collision.gameObject);
+        }
     }
 }
