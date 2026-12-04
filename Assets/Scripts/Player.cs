@@ -25,6 +25,9 @@ public class Player : MonoBehaviour
     public Image healthImage;
     public AudioClip jumpClip;
     public AudioClip hurtClip;
+
+    public float coyoteTime = 0.2f;
+    private float coyoteTimeCounter;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,7 +35,7 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         extraJumps = extraJumpsValue;
         spriteRenderer = GetComponent<SpriteRenderer>();
-        audioSource = GetComponent<AudioSource>();
+        audioSource = GetComponent<AudioSource>(); 
     }
 
     // Update is called once per frame
@@ -44,14 +47,21 @@ public class Player : MonoBehaviour
         if (isGrounded) //if back on ground, reset value. Value remains same.
         {
             extraJumps = extraJumpsValue; //extra jumps is the only one that changes
+            coyoteTimeCounter = coyoteTime;
         }
+        else 
+        {
+            coyoteTimeCounter -= Time.deltaTime;
+        }
+
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (isGrounded)
+            if (coyoteTimeCounter > 0f)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 PlaySFX(jumpClip);
+                coyoteTimeCounter = 0f;
             }
             else if (extraJumps > 0)
             {
