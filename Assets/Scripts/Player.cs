@@ -47,6 +47,17 @@ public class Player : MonoBehaviour
     {
         float moveInput = Input.GetAxis("Horizontal");
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocityY);
+        if (rb.linearVelocityX != 0) //waarom niet right left input checking?
+        {
+            if (rb.linearVelocityX > 0)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else
+            {
+                spriteRenderer.flipX = true;
+            }
+        }
 
         if (isGrounded) //if back on ground, reset value. Value remains same.
         {
