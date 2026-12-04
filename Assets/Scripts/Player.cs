@@ -169,7 +169,7 @@ public class Player : MonoBehaviour
         }
         if (collision.gameObject.tag == "BouncePad")
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 2);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 1.5f);
         }
 
 
