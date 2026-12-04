@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
 
     public int extraJumpsValue = 1;
     private int extraJumps;
-    public Image healthImage;
+    private Image healthImage;
     public AudioClip jumpClip;
     public AudioClip hurtClip;
 
@@ -39,7 +39,8 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         extraJumps = extraJumpsValue;
         spriteRenderer = GetComponent<SpriteRenderer>();
-        audioSource = GetComponent<AudioSource>(); 
+        audioSource = GetComponent<AudioSource>();
+        healthImage = GameObject.FindWithTag("Health").GetComponent<Image>(); 
     }
 
     // Update is called once per frame
