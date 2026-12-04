@@ -26,6 +26,9 @@ public class Player : MonoBehaviour
     public AudioClip jumpClip;
     public AudioClip hurtClip;
 
+    public float jumpBufferTime = 0.15f;
+    private float jumpBufferCounter;
+
     public float coyoteTime = 0.2f;
     private float coyoteTimeCounter;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -53,21 +56,30 @@ public class Player : MonoBehaviour
         {
             coyoteTimeCounter -= Time.deltaTime;
         }
+        if (Input.GetKeyDown(KeyCode.Space)) //if you press spacebar, counter is 0.15
+        {
+            jumpBufferCounter = jumpBufferTime;
+        }
+        else //else if not pressing spacebar, -time
+        {
+            jumpBufferCounter -= Time.deltaTime;
+        }
 
-
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (jumpBufferCounter > 0f) 
         {
             if (coyoteTimeCounter > 0f)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 PlaySFX(jumpClip);
                 coyoteTimeCounter = 0f;
+                jumpBufferCounter = 0f;
             }
             else if (extraJumps > 0)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 extraJumps--;
                 PlaySFX(jumpClip);
+                jumpBufferCounter = 0f;
             }
         }
         SetAnimation(moveInput);
