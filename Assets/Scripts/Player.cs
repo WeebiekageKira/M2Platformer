@@ -19,6 +19,9 @@ public class Player : MonoBehaviour
     public float fireRate;
     private float fireTimer;
 
+    [Header("Invincibility")]
+    public float IFrameDuration = 1f;
+    private bool isInvincible;
 
     private Rigidbody2D rb;
     private bool isGrounded;
@@ -174,10 +177,13 @@ public class Player : MonoBehaviour
     {
         if(collision.gameObject.tag == "Damage")
         {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            if (isInvincible) return;
             health -= 25;
             PlaySFX(hurtClip);
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             StartCoroutine(BlinkRed()); //Can momentarily stop a system
+
+            StartCoroutine(InvincibilityFrames());
 
             if (health <= 0)
             {
@@ -193,9 +199,10 @@ public class Player : MonoBehaviour
     }
     private IEnumerator BlinkRed() //INTERFACE SOORT VAN CONTRACT WAAR IETS AAN MOET VOLDOEN
     {
-        spriteRenderer.color = Color.red;
-        yield return new WaitForSeconds(0.1f); 
-        spriteRenderer.color = Color.white;
+       
+        spriteRenderer.color = new Color(Color.red.r, Color.red.g, Color.red.g, spriteRenderer.color.a);
+        yield return new WaitForSeconds(0.1f);
+        spriteRenderer.color = new Color(Color.white.r, Color.white.g, Color.white.g, spriteRenderer.color.a);
     }
 
     private void Die()
@@ -241,5 +248,22 @@ public class Player : MonoBehaviour
         {
             bulletScript.SetDirection(Vector2.right);
         }
+    }
+
+    private IEnumerator InvincibilityFrames()
+    {
+        isInvincible = true;
+        float elapsed = 0f;
+
+        while(elapsed < IFrameDuration)
+        {
+            spriteRenderer.color = new Color(spriteRenderer.color.r, spriteRenderer.color.g, spriteRenderer.color.b, 0.3f);
+            yield return new WaitForSeconds(0.1f);
+            spriteRenderer.color = new Color(spriteRenderer.color.r, spriteRenderer.color.g, spriteRenderer.color.b, 1f);
+
+            elapsed += 0.2f;
+        }
+        spriteRenderer.color = new Color(spriteRenderer.color.r, spriteRenderer.color.g, spriteRenderer.color.b, 1f);
+        isInvincible = false;
     }
 }

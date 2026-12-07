@@ -9,6 +9,7 @@ TagManager:
   - BouncePad
   - PirateToken
   - Health
+  - Bullet
   layers:
   - Default
   - TransparentFX
