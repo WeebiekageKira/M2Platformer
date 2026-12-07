@@ -13,6 +13,13 @@ public class Player : MonoBehaviour
     public Transform groundCheck;
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
+
+    [Header("Shooting")]
+    public GameObject bulletPrefab;
+    public float fireRate;
+    private float fireTimer;
+
+
     private Rigidbody2D rb;
     private bool isGrounded;
 
@@ -123,6 +130,7 @@ public class Player : MonoBehaviour
         {
             Die();
         }
+        HandleShooting();
     }
 
     private void FixedUpdate()
@@ -208,6 +216,30 @@ public class Player : MonoBehaviour
         {
             extraJumps = 2;
             Destroy(collision.gameObject);
+        }
+    }
+
+    private void HandleShooting()
+    {
+        fireTimer -= Time.deltaTime;
+        if(Input.GetMouseButton(0) && fireTimer <= 0f)
+        {
+            Shoot();
+            fireTimer = fireRate;
+        }
+    }
+    private void Shoot()
+    {
+        GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+
+        Bullet bulletScript = bullet.GetComponent<Bullet>();
+        if (spriteRenderer.flipX)
+        {
+            bulletScript.SetDirection(Vector2.left);
+        }
+        else
+        {
+            bulletScript.SetDirection(Vector2.right);
         }
     }
 }

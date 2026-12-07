@@ -89,4 +89,12 @@ public class Enemy : MonoBehaviour
         spriteRenderer.flipX = (transform.position.x - player.position.x) < 0f;
 
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.tag == "Bullet")
+        {
+            Destroy(transform.parent.gameObject);
+        }
+    }
 }
