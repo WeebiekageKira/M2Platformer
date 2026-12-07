@@ -32,6 +32,8 @@ public class Player : MonoBehaviour
 
     public float coyoteTime = 0.2f;
     private float coyoteTimeCounter;
+
+    public bool speedBoost;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -129,7 +131,10 @@ public class Player : MonoBehaviour
         float moveInput = Input.GetAxis("Horizontal");
         rb.AddForce(new Vector2(moveInput * moveSpeed * 50, 0f), ForceMode2D.Force);
 
-        rb.linearVelocity = new Vector2(Mathf.Clamp(rb.linearVelocity.x, -moveSpeed, moveSpeed), rb.linearVelocity.y);
+        if (!speedBoost)
+        {
+            rb.linearVelocity = new Vector2(Mathf.Clamp(rb.linearVelocity.x, -moveSpeed, moveSpeed), rb.linearVelocity.y);
+        }
     } //positie, radius waaromheen die moet checken, checken welke layer
 
     private void SetAnimation(float moveInput)
