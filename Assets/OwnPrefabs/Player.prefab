@@ -46,7 +46,7 @@ GameObject:
   - component: {fileID: 5999111789786094230}
   - component: {fileID: 479014449185219521}
   - component: {fileID: 6876584470759879221}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -229,6 +229,7 @@ MonoBehaviour:
   hurtClip: {fileID: 8300000, guid: 3dc7d265f9c42437492a59228fc7b6d7, type: 3}
   jumpBufferTime: 0.15
   coyoteTime: 0.2
+  speedBoost: 0
 --- !u!95 &479014449185219521
 Animator:
   serializedVersion: 7
