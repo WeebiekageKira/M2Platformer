@@ -70,7 +70,7 @@ public class Player : MonoBehaviour
     {
         float moveInput = Input.GetAxis("Horizontal");
         //rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocityY);
-        if (rb.linearVelocityX != 0) //waarom niet right left input checking?
+        if (rb.linearVelocityX != 0 && !isTouchingWall) //waarom niet right left input checking?
         {
             if (rb.linearVelocityX > 0)
             {
@@ -102,6 +102,17 @@ public class Player : MonoBehaviour
 
         if (jumpBufferCounter > 0f) 
         {
+            if (isWallSliding)
+            {
+                float direction = spriteRenderer.flipX ? 1 : -1;
+                rb.linearVelocity = new Vector2(direction * 8f,jumpForce);
+
+                spriteRenderer.flipX = !spriteRenderer.flipX;
+                jumpBufferCounter = 0f;
+                PlaySFX(jumpClip);
+            }
+
+
             if (coyoteTimeCounter > 0f)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
@@ -140,7 +151,7 @@ public class Player : MonoBehaviour
             Die();
         }
         HandleShooting();
-        HandleWallSlide(moveInput);
+        HandleWallSlide();
     }
 
     private void FixedUpdate()
@@ -282,12 +293,12 @@ public class Player : MonoBehaviour
         isInvincible = false;
     }
 
-    private void HandleWallSlide(float moveInput)
+    private void HandleWallSlide()
     {
-        if (isTouchingWall && !isGrounded && moveInput != 0 && rb.linearVelocityY < 0)
+        if (isTouchingWall && !isGrounded && rb.linearVelocityY < 0.15f)
         {
             isWallSliding = true;
-            rb.linearVelocityY = -wallSlideSpeed;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y, -wallSlideSpeed));
         }
         else
         {
