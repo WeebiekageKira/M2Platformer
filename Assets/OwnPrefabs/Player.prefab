@@ -227,6 +227,8 @@ MonoBehaviour:
   bulletPrefab: {fileID: 3940284519042154178, guid: a19ab18c65f7ab5469acabc983659dbd, type: 3}
   fireRate: 0.3
   IFrameDuration: 5
+  wallCheckDistance: 1
+  wallSlideSpeed: 2
   extraJumpsValue: 1
   jumpClip: {fileID: 8300000, guid: 3907b9a66967648e0bd353f41fa2b1e5, type: 3}
   hurtClip: {fileID: 8300000, guid: 3dc7d265f9c42437492a59228fc7b6d7, type: 3}

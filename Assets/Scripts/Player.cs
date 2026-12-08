@@ -23,6 +23,12 @@ public class Player : MonoBehaviour
     public float IFrameDuration = 1f;
     private bool isInvincible;
 
+    [Header("Wall sliding")]
+    public float wallCheckDistance = 0.45f;
+    public float wallSlideSpeed = 2f;
+    private bool isTouchingWall;
+    private bool isWallSliding;
+
     private Rigidbody2D rb;
     private bool isGrounded;
 
@@ -134,11 +140,15 @@ public class Player : MonoBehaviour
             Die();
         }
         HandleShooting();
+        HandleWallSlide(moveInput);
     }
 
     private void FixedUpdate()
     {
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer); 
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        isTouchingWall = Physics2D.Raycast(transform.position, spriteRenderer.flipX ? Vector2.left : Vector2.right, wallCheckDistance, groundLayer);
+
+
         float moveInput = Input.GetAxis("Horizontal");
         rb.AddForce(new Vector2(moveInput * moveSpeed * 50, 0f), ForceMode2D.Force);
 
@@ -163,7 +173,12 @@ public class Player : MonoBehaviour
         }
         else
         {
-            if (rb.linearVelocityY > 0)
+            if (isWallSliding)
+            {
+                animator.Play("PlayerWallSlide");
+            }
+
+            else if (rb.linearVelocityY > 0)
             {
                 animator.Play("PlayerJump");           
             }
@@ -265,5 +280,18 @@ public class Player : MonoBehaviour
         }
         spriteRenderer.color = new Color(spriteRenderer.color.r, spriteRenderer.color.g, spriteRenderer.color.b, 1f);
         isInvincible = false;
+    }
+
+    private void HandleWallSlide(float moveInput)
+    {
+        if (isTouchingWall && !isGrounded && moveInput != 0 && rb.linearVelocityY < 0)
+        {
+            isWallSliding = true;
+            rb.linearVelocityY = -wallSlideSpeed;
+        }
+        else
+        {
+            isWallSliding = false;
+        }
     }
 }
