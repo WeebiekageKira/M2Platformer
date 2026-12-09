@@ -29,6 +29,13 @@ public class Player : MonoBehaviour
     private bool isTouchingWall;
     private bool isWallSliding;
 
+    public ParticleSystem wallSlideParticles;
+
+    public Vector3 particleOffsetRight = new Vector3(0.405f, 0.164f, 0f);
+    public Vector3 particleOffsetLeft = new Vector3(-0.405f, 0.164f, 0f);
+
+    private ParticleSystem.EmissionModule wallSlideEmission;
+
     private Rigidbody2D rb;
     private bool isGrounded;
 
@@ -63,6 +70,8 @@ public class Player : MonoBehaviour
         {
             transform.position = CheckPoint.savedPosition;
         }
+
+        wallSlideEmission = wallSlideParticles.emission;
     }
 
     // Update is called once per frame
@@ -299,10 +308,13 @@ public class Player : MonoBehaviour
         {
             isWallSliding = true;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(rb.linearVelocity.y, -wallSlideSpeed));
+            wallSlideEmission.rateOverTime = 10f;
+            wallSlideParticles.transform.localPosition = spriteRenderer.flipX ? particleOffsetLeft : particleOffsetRight;
         }
         else
         {
             isWallSliding = false;
+            wallSlideEmission.rateOverTime = 0f;
         }
     }
 }
