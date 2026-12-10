@@ -11,6 +11,8 @@ TagManager:
   - Health
   - Bullet
   - HealthToken
+  - DialogueBox
+  - DialogueText
   layers:
   - Default
   - TransparentFX
