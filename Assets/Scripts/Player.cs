@@ -248,6 +248,15 @@ public class Player : MonoBehaviour
     {
         if(collision.gameObject.tag == "Damage")
         {
+            Enemy enemy = collision.gameObject.GetComponent<Enemy>();
+            if(enemy != null)
+            {
+                if(enemy.transform.position.y + 0.3f < transform.position.y)
+                {
+                    Destroy(enemy.gameObject);
+                    return;
+                }
+            }
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             if (isInvincible) return;
             health -= 25;
