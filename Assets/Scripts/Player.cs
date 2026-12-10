@@ -257,7 +257,7 @@ public class Player : MonoBehaviour
         if(collision.gameObject.tag == "PirateToken")
         {
             extraJumps = 2;
-            Destroy(collision.gameObject);
+            collision.gameObject.GetComponent<Respawnable>().Hide();
         }
 
         else if (collision.gameObject.tag == "HealthToken")
@@ -267,7 +267,7 @@ public class Player : MonoBehaviour
             {
                 health = 100;
             }
-            Destroy(collision.gameObject);
+            collision.gameObject.GetComponent<Respawnable>().Hide();
         }
     }
 

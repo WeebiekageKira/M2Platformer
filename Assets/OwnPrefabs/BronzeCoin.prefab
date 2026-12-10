@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8718194234349370273}
   - component: {fileID: 1003395562321607005}
   - component: {fileID: 5699551621348956738}
+  - component: {fileID: 8625063896854665196}
   m_Layer: 0
   m_Name: BronzeCoin
   m_TagString: Untagged
@@ -154,3 +155,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.4497757, y: 0.41920722}
   m_EdgeRadius: 0
+--- !u!114 &8625063896854665196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 587121213513190290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7484c35b9a22d4f48b02f0c8d37269af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Respawnable
+  timeBeforeRespawn: 3
