@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
@@ -6,7 +7,8 @@ using UnityEngine.UI;
 public class Player : MonoBehaviour
 {
     public int coins;
-    public int health = 100;
+    public static int health = 100;
+    public int playerIndex = 1;
     public float moveSpeed = 10f;
     public float jumpForce = 7.5f;
     public float jumpContinuesForce = 0.5f;
@@ -100,7 +102,7 @@ public class Player : MonoBehaviour
         {
             coyoteTimeCounter -= Time.deltaTime;
         }
-        if (Input.GetKeyDown(KeyCode.Space)) //if you press spacebar, counter is 0.15
+        if (JumpPressed()) //if you press spacebar, counter is 0.15
         {
             jumpBufferCounter = jumpBufferTime;
         }
@@ -138,13 +140,16 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (Input.GetKey(KeyCode.Space) && rb.linearVelocityY > 0) //adds higher jump
+        if (JumpHeld() && rb.linearVelocityY > 0) //adds higher jump
         {
             rb.AddForceY(jumpContinuesForce);
         }
         SetAnimation(moveInput);
 
-        healthImage.fillAmount = health / 100f;
+        if (playerIndex == 1)
+        {
+            healthImage.fillAmount = health / 100f;
+        }
 
         if (rb.linearVelocityY < 0) //adds gravity based on apex of jump
         {
@@ -169,7 +174,7 @@ public class Player : MonoBehaviour
         isTouchingWall = Physics2D.Raycast(transform.position, spriteRenderer.flipX ? Vector2.left : Vector2.right, wallCheckDistance, groundLayer);
 
 
-        float moveInput = Input.GetAxis("Horizontal");
+        float moveInput = GetHorizontal();
         rb.AddForce(new Vector2(moveInput * moveSpeed * 50, 0f), ForceMode2D.Force);
 
         if (!speedBoost)
@@ -274,7 +279,7 @@ public class Player : MonoBehaviour
     private void HandleShooting()
     {
         fireTimer -= Time.deltaTime;
-        if(Input.GetMouseButton(0) && fireTimer <= 0f)
+        if(ShootPressed() && fireTimer <= 0f)
         {
             Shoot();
             fireTimer = fireRate;
@@ -326,5 +331,24 @@ public class Player : MonoBehaviour
             isWallSliding = false;
             wallSlideEmission.rateOverTime = 0f;
         }
+    }
+
+    float GetHorizontal()
+    {
+        return playerIndex == 1 ? Input.GetAxis("Horizontal") : Input.GetAxis("Horizontal2");
+    }
+    bool JumpPressed()
+    {
+        return playerIndex == 1 ? Input.GetKeyDown(KeyCode.W) : Input.GetKeyDown(KeyCode.UpArrow);
+    }
+
+    bool JumpHeld()
+    {
+        return playerIndex == 1 ? Input.GetKey(KeyCode.W) : Input.GetKey(KeyCode.UpArrow);
+    }
+
+    bool ShootPressed()
+    {
+        return playerIndex == 1 ? Input.GetKeyDown(KeyCode.S) : Input.GetKeyDown(KeyCode.DownArrow);
     }
 }
