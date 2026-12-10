@@ -259,6 +259,16 @@ public class Player : MonoBehaviour
             extraJumps = 2;
             Destroy(collision.gameObject);
         }
+
+        else if (collision.gameObject.tag == "HealthToken")
+        {
+            health += 50;
+            if (health > 100)
+            {
+                health = 100;
+            }
+            Destroy(collision.gameObject);
+        }
     }
 
     private void HandleShooting()

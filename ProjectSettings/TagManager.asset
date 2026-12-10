@@ -10,6 +10,7 @@ TagManager:
   - PirateToken
   - Health
   - Bullet
+  - HealthToken
   layers:
   - Default
   - TransparentFX
