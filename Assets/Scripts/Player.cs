@@ -38,6 +38,15 @@ public class Player : MonoBehaviour
 
     private ParticleSystem.EmissionModule wallSlideEmission;
 
+    [Header("Crouch")]
+    public float crouchSpeed = 2f;
+    public KeyCode crouchKeyP1 = KeyCode.S;
+    public KeyCode crouchKeyP2 = KeyCode.DownArrow;
+
+    private bool isCrouching;
+    private CapsuleCollider2D capsuleCollider;
+    private Vector2 originalColliderSize;
+
     private Rigidbody2D rb;
     private bool isGrounded;
 
@@ -68,6 +77,11 @@ public class Player : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
         healthImage = GameObject.FindWithTag("Health").GetComponent<Image>(); 
+
+        capsuleCollider = GetComponent<CapsuleCollider2D>();
+        originalColliderSize = capsuleCollider.size;
+
+
         if (CheckPoint.savedPosition != Vector2.zero)
         {
             transform.position = CheckPoint.savedPosition;
@@ -164,6 +178,17 @@ public class Player : MonoBehaviour
         {
             Die();
         }
+
+        bool crouchInput = playerIndex == 1 ? Input.GetKey(crouchKeyP1) : Input.GetKey(crouchKeyP2);
+
+        if (crouchInput)
+        {
+            StartCrouch();
+        }
+        else
+        {
+            StopCrouch();
+        }
         HandleShooting();
         HandleWallSlide();
     }
@@ -175,6 +200,7 @@ public class Player : MonoBehaviour
 
 
         float moveInput = GetHorizontal();
+        float currentSpeed = isCrouching ? crouchSpeed : moveSpeed;
         rb.AddForce(new Vector2(moveInput * moveSpeed * 50, 0f), ForceMode2D.Force);
 
         if (!speedBoost)
@@ -185,6 +211,11 @@ public class Player : MonoBehaviour
 
     private void SetAnimation(float moveInput)
     {
+        if (isCrouching)
+        {
+            animator.Play("PlayerCrouch");
+            return;
+        }
         if (isGrounded)
         {
             if (moveInput == 0)
@@ -349,6 +380,20 @@ public class Player : MonoBehaviour
 
     bool ShootPressed()
     {
-        return playerIndex == 1 ? Input.GetKeyDown(KeyCode.S) : Input.GetKeyDown(KeyCode.DownArrow);
+        return playerIndex == 1 ? Input.GetKeyDown(KeyCode.Q) : Input.GetKeyDown(KeyCode.M);
+    }
+
+    void StartCrouch()
+    {
+        if (isCrouching) return;
+        isCrouching = true;
+        capsuleCollider.size = new Vector2(originalColliderSize.x, originalColliderSize.y * 0.5f);
+    }
+
+    void StopCrouch()
+    {
+        if (!isCrouching) return;
+        isCrouching = false;
+        capsuleCollider.size = originalColliderSize;
     }
 }
